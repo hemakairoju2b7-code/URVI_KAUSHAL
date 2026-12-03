@@ -168,6 +168,7 @@ FIELD_COLUMNS = [
 ]
 
 
+
 def list_fields() -> list[dict]:
     conn = get_connection()
     cursor = conn.cursor(dictionary=True)
@@ -181,13 +182,18 @@ def list_fields() -> list[dict]:
                    p.priority_category AS latest_priority_category,
                    p.predicted_at AS latest_predicted_at
             FROM fields f
-            LEFT JOIN predictions p ON p.prediction_id = (
-                SELECT p2.prediction_id
-                FROM predictions p2
-                WHERE p2.field_id = f.field_id
-                ORDER BY p2.predicted_at DESC, p2.prediction_id DESC
-                LIMIT 1
-            )
+            LEFT JOIN (
+                SELECT p1.*
+                FROM predictions p1
+                INNER JOIN (
+                    SELECT field_id,
+                           MAX(prediction_id) AS latest_id
+                    FROM predictions
+                    GROUP BY field_id
+                ) latest
+                ON p1.prediction_id = latest.latest_id
+            ) p
+            ON p.field_id = f.field_id
             ORDER BY f.updated_at DESC, f.field_id ASC
             """
         )
@@ -195,6 +201,7 @@ def list_fields() -> list[dict]:
     finally:
         cursor.close()
         conn.close()
+
 
 
 def get_field(field_id: int) -> Optional[dict]:
