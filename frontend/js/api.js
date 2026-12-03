@@ -4,6 +4,12 @@
    ============================================================================ */
 
 (function () {
+
+  const API_BASE_URL = "https://urvi-kaushal-api.onrender.com";
+
+  function apiUrl(path) {
+    return `${API_BASE_URL}${path}`;
+  }
   const CACHE_PREFIX = "urvikaushal_cache_v1_";
   const DEFAULT_TIMEOUT_MS = 25000;
 
@@ -78,23 +84,50 @@
   }
 
   window.FarmAPI = {
-    getFields: () => getWithCache("/api/fields", "fields"),
-    getCrops: () => getWithCache("/api/crops", "crops"),
-    getModelOptions: () => getWithCache("/api/model-options", "model_options"),
-    getDashboard: (fieldId) => getWithCache(`/api/fields/${fieldId}/dashboard`, `dashboard_${fieldId}`),
-    getAnalysis: (fieldId) => getWithCache(`/api/analysis/${fieldId}`, `analysis_${fieldId}`),
-    getPredictions: (fieldId) => getWithCache(`/api/fields/${fieldId}/predictions`, `predictions_${fieldId}`),
+    getFields: () => getWithCache(apiUrl("/api/fields"), "fields"),
+    getCrops: () => getWithCache(apiUrl("/api/crops"), "crops"),
+    getModelOptions: () => getWithCache(apiUrl("/api/model-options"), "model_options"),
+
+    getDashboard: (fieldId) =>
+      getWithCache(apiUrl(`/api/fields/${fieldId}/dashboard`), `dashboard_${fieldId}`),
+
+    getAnalysis: (fieldId) =>
+      getWithCache(apiUrl(`/api/analysis/${fieldId}`), `analysis_${fieldId}`),
+
+    getPredictions: (fieldId) =>
+      getWithCache(apiUrl(`/api/fields/${fieldId}/predictions`), `predictions_${fieldId}`),
+
     getIrrigationHistory: (fieldId) =>
-      getWithCache(`/api/fields/${fieldId}/irrigation-history`, `irrigation_${fieldId}`),
+      getWithCache(apiUrl(`/api/fields/${fieldId}/irrigation-history`), `irrigation_${fieldId}`),
+
     getWeather: (fieldId, refresh = false) =>
-      getWithCache(`/api/fields/${fieldId}/weather${refresh ? "?refresh=true" : ""}`, `weather_${fieldId}`),
+      getWithCache(
+        apiUrl(`/api/fields/${fieldId}/weather${refresh ? "?refresh=true" : ""}`),
+        `weather_${fieldId}`
+      ),
+
     createField: (body) =>
-      requestJson("/api/fields", { method: "POST", body: JSON.stringify(body) }),
+      requestJson(apiUrl("/api/fields"), {
+        method: "POST",
+        body: JSON.stringify(body)
+      }),
+
     updateField: (fieldId, body) =>
-      requestJson(`/api/fields/${fieldId}`, { method: "PUT", body: JSON.stringify(body) }),
+      requestJson(apiUrl(`/api/fields/${fieldId}`), {
+        method: "PUT",
+        body: JSON.stringify(body)
+      }),
+
     runPrediction: (fieldId, overrides = {}) =>
-      requestJson(`/api/fields/${fieldId}/predict`, { method: "POST", body: JSON.stringify(overrides) }),
+      requestJson(apiUrl(`/api/fields/${fieldId}/predict`), {
+        method: "POST",
+        body: JSON.stringify(overrides)
+      }),
+
     savePreference: (pref_key, pref_value) =>
-      requestJson("/api/preferences", { method: "PUT", body: JSON.stringify({ pref_key, pref_value }) }).catch(() => null),
+      requestJson(apiUrl("/api/preferences"), {
+        method: "PUT",
+        body: JSON.stringify({ pref_key, pref_value })
+      }).catch(() => null)
   };
 })();
