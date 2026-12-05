@@ -296,44 +296,40 @@ window.Pages = window.Pages || {};
         </div>
       </section>
 
+      
       <!-- Selected Crop & Field Profile -->
-      <section class="card">
+      <section class="card analysis-detail-card">
         <div class="card-header">
           <h2 class="card-title">${window.t("cropProfileTitle", lang)}</h2>
           <span class="meta-chip">MySQL: ${window.escapeHtml(overview.database_name || "crop_stress_db")}</span>
         </div>
-        <div class="reading-grid">
-          ${cropDetails
-            .map(
-              (item) => `
-              <div class="reading-tile">
-                <div class="reading-label">${window.escapeHtml(item.label)}</div>
-                <div class="reading-value">${window.escapeHtml(item.value)}</div>
-              </div>
-            `
-            )
-            .join("")}
+
+        <div class="analysis-detail-grid crop-detail-grid">
+          ${cropDetails.map((item) => `
+            <div class="analysis-detail-item">
+              <div class="reading-label">${window.escapeHtml(item.label)}</div>
+              <div class="reading-value">${window.escapeHtml(item.value)}</div>
+            </div>
+          `).join("")}
         </div>
       </section>
 
       <!-- Stored Soil & Environmental Readings -->
-      <section class="card">
+      <section class="card analysis-detail-card">
         <div class="card-header">
           <h2 class="card-title">${window.t("soilReadingsTitle", lang)}</h2>
         </div>
-        <div class="reading-grid">
-          ${soilReadings
-            .map(
-              (r) => `
-              <div class="reading-tile">
-                <div class="reading-label">${window.escapeHtml(r.label)}</div>
-                <div class="reading-value">${window.escapeHtml(r.value)}</div>
-              </div>
-            `
-            )
-            .join("")}
+
+        <div class="analysis-detail-grid soil-detail-grid">
+          ${soilReadings.map((r) => `
+            <div class="analysis-detail-item">
+              <div class="reading-label">${window.escapeHtml(r.label)}</div>
+              <div class="reading-value">${window.escapeHtml(r.value)}</div>
+            </div>
+          `).join("")}
         </div>
       </section>
+
 
       <!-- All Records in Database (Ranked via /rank-fields) -->
       <section class="card analysis-db-card">
