@@ -143,7 +143,7 @@ window.Pages = window.Pages || {};
     }
 
     try {
-      const resp = await fetch("/rank-fields", {
+      const resp = await fetch("https://urvi-kaushal-api.onrender.com/rank-fields", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ fields: completeFields.map(buildRankPayloadItem) }),
@@ -155,6 +155,9 @@ window.Pages = window.Pages || {};
       }
 
       const data = await resp.json();
+      console.log("RANKING API RESPONSE:", data);
+      console.log("FIELDS SENT:", completeFields.map(buildRankPayloadItem));
+
       const rankedList = (data && data.fields) || [];
       const rankedMap = {};
       rankedList.forEach((item) => {
