@@ -1798,3 +1798,10 @@ details.farmer-details {
     }
 }
 
+/* Green divider lines in Analysis details */
+
+.analysis-detail-grid .analysis-detail-item {
+    border-right-color: #78804F;
+    border-bottom-color: #78804F;
+}
+
