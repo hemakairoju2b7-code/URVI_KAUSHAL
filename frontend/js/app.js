@@ -53,12 +53,16 @@
     return d.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" });
   };
 
+ 
   window.getCropBannerImage = function (field) {
-    const cat = ((field && field.plant_category) || "").toLowerCase().trim();
-    if (cat === "legume") return "/static/images/crop_legume.jpg";
-    if (cat === "vegetable") return "/static/images/crop_vegetable.jpg";
-    return "/static/images/crop_cereal.jpg";
+      const cat = ((field && field.plant_category) || "").toLowerCase().trim();
+
+      if (cat === "legume") return "/images/crop_legume.jpg";
+      if (cat === "vegetable") return "/images/crop_vegetable.jpg";
+
+      return "/images/crop_cereal.jpg";
   };
+
 
   function renderCropHeroBanner() {
     const banner = document.getElementById("crop-hero-banner");
